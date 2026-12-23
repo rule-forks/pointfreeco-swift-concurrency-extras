@@ -1,12 +1,12 @@
-import Foundation
+internal import Lock
 
 extension AsyncThrowingStream where Failure == any Swift.Error {
     public init<S: AsyncSequence>(_ sequence: S) where S.Element == Element, S: Sendable {
         // SAFETY: consumers may ask for elements at once; the lock lets only one make the iterator, before any await.
-        let lock = NSLock()
+        let lock = Lock<Void>(())
         let iterator = UncheckedBox<S.AsyncIterator?>(wrappedValue: nil)
         self.init {
-            lock.withLock {
+            lock.withLock { _ in
                 if iterator.wrappedValue == nil {
                     iterator.wrappedValue = sequence.makeAsyncIterator()
                 }
