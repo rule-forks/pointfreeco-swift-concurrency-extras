@@ -13,6 +13,7 @@
 #endif
 @dynamicMemberLookup
 @propertyWrapper
+// SAFETY: none of its own; upstream's escape hatch, where the caller vouches for `value`.
 // swift-linter:disable:next unconditional unchecked sendable
 // REASON: upstream's escape hatch: a `Value` does cross, and the caller vouches for it.
 @frozen public struct UncheckedSendable<Value>: @unchecked Sendable {
