@@ -5,6 +5,10 @@ public final actor ActorIsolated<Value> {
     public init(_ value: @autoclosure @Sendable () throws -> Value) rethrows {
         self.value = try value()
     }
+}
+
+@available(*, deprecated, message: "Use 'LockIsolated' instead.")
+extension ActorIsolated {
 
     public func withValue<T>(
         _ operation: @Sendable (inout Value) throws -> T
