@@ -1,6 +1,9 @@
 public import Foundation
 
 @dynamicMemberLookup
+// SAFETY: `_value` is read and written only under `lock`, which is recursive.
+// swift-linter:disable:next unconditional unchecked sendable
+// REASON: upstream's API for every `Value`, which is read and written only under `lock`.
 public final class LockIsolated<Value>: @unchecked Sendable {
     private var _value: Value
     // SAFETY: the public API is synchronous, so no actor; recursive, as `withValue`'s closure may read `value` again.
