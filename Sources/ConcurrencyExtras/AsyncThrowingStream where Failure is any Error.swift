@@ -34,19 +34,3 @@ extension AsyncThrowingStream where Failure == any Swift.Error {
         Self { $0.finish(throwing: error) }
     }
 }
-
-extension AsyncSequence {
-    public func eraseToThrowingStream() -> AsyncThrowingStream<Element, any Swift.Error>
-    where Self: Sendable {
-        AsyncThrowingStream(self)
-    }
-
-    @available(
-        *,
-        deprecated,
-        message: "Explicitly wrap this async sequence with 'UncheckedSendable' before erasing to throwing stream."
-    )
-    public func eraseToThrowingStream() -> AsyncThrowingStream<Element, any Swift.Error> {
-        AsyncThrowingStream(UncheckedSendable(self))
-    }
-}
