@@ -12,7 +12,11 @@ extension AsyncStream {
                     unsafe iterator = sequence.makeAsyncIterator()
                 }
             }
-            return try? await unsafe iterator?.next()
+            do {
+                return try await unsafe iterator?.next()
+            } catch {
+                return nil
+            }
         }
     }
 
