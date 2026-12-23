@@ -2,6 +2,7 @@ import Foundation
 
 extension AsyncStream {
     public init<S: AsyncSequence>(_ sequence: S) where S.Element == Element, S: Sendable {
+        // SAFETY: consumers may ask for elements at once; the lock lets only one make the iterator, before any await.
         let lock = NSLock()
         let iterator = UncheckedBox<S.AsyncIterator?>(wrappedValue: nil)
         self.init {

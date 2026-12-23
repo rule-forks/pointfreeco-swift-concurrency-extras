@@ -61,6 +61,7 @@
         }
     }
 
+    // SAFETY: set from a synchronous global setter, so no actor; a noncopyable registration has no atomic form.
     private let mainSerialExecutorRegistration = Lock<Executor.Hook.Registration?>(.none)
 
     private let mainSerialExecutorInterceptor = Executor.Hook.Interceptor { job in

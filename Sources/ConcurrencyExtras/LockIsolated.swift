@@ -3,6 +3,7 @@ public import Foundation
 @dynamicMemberLookup
 public final class LockIsolated<Value>: @unchecked Sendable {
     private var _value: Value
+    // SAFETY: the public API is synchronous, so no actor; recursive, as `withValue`'s closure may read `value` again.
     private let lock = NSRecursiveLock()
 
     public init(_ value: @autoclosure @Sendable () throws -> Value) rethrows {
