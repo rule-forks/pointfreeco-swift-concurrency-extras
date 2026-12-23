@@ -33,15 +33,6 @@
         get { self }
         set { self = newValue }
     }
-
-    public subscript<Subject>(dynamicMember keyPath: KeyPath<Value, Subject>) -> Subject {
-        self.value[keyPath: keyPath]
-    }
-
-    public subscript<Subject>(dynamicMember keyPath: WritableKeyPath<Value, Subject>) -> Subject {
-        _read { yield self.value[keyPath: keyPath] }
-        _modify { yield &self.value[keyPath: keyPath] }
-    }
 }
 
 extension UncheckedSendable: AsyncSequence where Value: AsyncSequence {
@@ -128,5 +119,30 @@ extension UncheckedSendable: Encodable where Value: Encodable {
         } catch {
             try self.wrappedValue.encode(to: encoder)
         }
+    }
+}
+
+#if swift(>=5.10)
+    @available(iOS, deprecated: 9999, message: "Use 'nonisolated(unsafe) let', instead.")
+    @available(
+        macOS,
+        deprecated: 9999,
+        message: "Use 'nonisolated(unsafe) let', instead."
+    ) @available(tvOS, deprecated: 9999, message: "Use 'nonisolated(unsafe) let', instead.")
+    @available(
+        watchOS,
+        deprecated: 9999,
+        message: "Use 'nonisolated(unsafe) let', instead."
+    )
+#endif
+extension UncheckedSendable {
+
+    public subscript<Subject>(dynamicMember keyPath: KeyPath<Value, Subject>) -> Subject {
+        self.value[keyPath: keyPath]
+    }
+
+    public subscript<Subject>(dynamicMember keyPath: WritableKeyPath<Value, Subject>) -> Subject {
+        _read { yield self.value[keyPath: keyPath] }
+        _modify { yield &self.value[keyPath: keyPath] }
     }
 }
