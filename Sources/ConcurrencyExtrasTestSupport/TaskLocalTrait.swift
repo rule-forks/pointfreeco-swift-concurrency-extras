@@ -22,14 +22,14 @@
         }
     }
 
-    @frozen public struct TaskLocalTrait<Value: Sendable>: SuiteTrait, TestTrait {
+    @frozen public struct TaskLocalTrait<Value: Sendable>: SuiteTrait, TestScoping, TestTrait {
         public let isRecursive = true
 
         fileprivate let taskLocal: TaskLocal<Value>
         fileprivate let value: @Sendable () throws -> Value
     }
 
-    extension TaskLocalTrait: TestScoping {
+    extension TaskLocalTrait {
 
         public func provideScope(
             for test: Test,
