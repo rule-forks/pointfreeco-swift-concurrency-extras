@@ -1,4 +1,4 @@
-import Foundation
+import Environment
 
 extension Task where Success == Never, Failure == Never {
     public static func megaYield(count: Int = _defaultMegaYieldCount) async {
@@ -13,7 +13,7 @@ extension Task where Success == Never, Failure == Never {
 public let _defaultMegaYieldCount = max(
     0,
     min(
-        ProcessInfo.processInfo.environment["TASK_MEGA_YIELD_COUNT"].flatMap(Int.init) ?? 20,
+        Environment.read("TASK_MEGA_YIELD_COUNT").flatMap(Int.init) ?? 20,
         10_000
     )
 )

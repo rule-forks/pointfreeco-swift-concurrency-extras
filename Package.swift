@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "ConcurrencyExtrasTestSupport", targets: ["ConcurrencyExtrasTestSupport"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/environment", branch: "main"),
         .package(url: "https://github.com/rule-codes/executor", branch: "main"),
         .package(url: "https://github.com/rule-codes/lock", branch: "main"),
     ],
@@ -23,6 +24,7 @@ let package = Package(
         .target(
             name: "ConcurrencyExtras",
             dependencies: [
+                .product(name: "Environment", package: "environment"),
                 .product(name: "Executor", package: "executor"),
                 .product(name: "Lock", package: "lock"),
             ]
