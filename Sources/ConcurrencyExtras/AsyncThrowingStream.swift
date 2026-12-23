@@ -4,14 +4,15 @@ extension AsyncThrowingStream where Failure == any Swift.Error {
     public init<S: AsyncSequence>(_ sequence: S) where S.Element == Element, S: Sendable {
         // SAFETY: consumers may ask for elements at once; the lock lets only one make the iterator, before any await.
         let lock = Lock<Void>(())
-        let iterator = UncheckedBox<S.AsyncIterator?>(wrappedValue: nil)
+        // SAFETY: only the stream's consumer advances the iterator, after the lock let one of them make it.
+        nonisolated(unsafe) var iterator: S.AsyncIterator?
         self.init {
             lock.withLock { _ in
-                if iterator.wrappedValue == nil {
-                    iterator.wrappedValue = sequence.makeAsyncIterator()
+                if unsafe iterator == nil {
+                    unsafe iterator = sequence.makeAsyncIterator()
                 }
             }
-            return try await iterator.wrappedValue?.next()
+            return try await unsafe iterator?.next()
         }
     }
 
