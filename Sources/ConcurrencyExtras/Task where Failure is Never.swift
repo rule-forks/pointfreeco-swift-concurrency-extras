@@ -3,9 +3,7 @@ import Environment
 extension Task where Success == Never, Failure == Never {
     public static func megaYield(count: Int = _defaultMegaYieldCount) async {
         for _ in 0..<count {
-            await withDiscardingTaskGroup { group in
-                group.addTask(priority: .background) { await Task.yield() }
-            }
+            await Task<Swift.Void, Never>.detached(priority: .background) { await Task<Never, Never>.yield() }.value
         }
     }
 }
